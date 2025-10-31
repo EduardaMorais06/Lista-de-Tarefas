@@ -1,0 +1,51 @@
+tarefas = [] # Initialize an empty list for tasks
+
+while True:
+    print("\n=== LISTA DE TAREFAS===")
+    print("1- Adicionar tarefas")
+    print("2- Ver tarefas")
+    print("3- Remover tarefa")
+    print("4- Sair") # Corrected the quote
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1": # Corrected the colon
+        tarefa = input("Digite a nova tarefa:")
+        tarefas.append(tarefa)
+        print("Tarefa adicionada com sucesso!")
+
+    elif opcao == "2": # Corrected the colon
+        if not tarefas: # Corrected variable name to 'tarefas'
+            print("Nenhuma tarefa adicionada ainda.")
+        else:
+            print("\nSuas tarefas:")
+            for i, t in enumerate(tarefas, 1):
+                print(f"{i}. {t}") # Added '. {t}' to display task content
+
+    elif opcao == "3":
+        if not tarefas:
+            print("Nenhuma tarefa para remover.")
+        else:
+            print("\nSuas tarefas:") # Added print statement to show tasks before removing
+            for i, t in enumerate(tarefas, 1):
+                print(f"{i}. {t}")
+            try: # Added try-except block for error handling
+                remover = int(input("Digite o numero da tarefa que deseja remover: "))
+                if 1 <= remover <= len(tarefas): # Corrected comparison
+                    removida = tarefas.pop(remover - 1)
+                    print(f"Tarefa '{removida}' removida.") # Added f-string to show removed task
+                else:
+                    print("Numero invalido.")
+            except ValueError: # Handle non-integer input
+                print("Entrada invalida. Por favor, digite um numero.")
+
+
+    elif opcao == "4":
+        print("Saindo do programa.")
+        break # Added break to exit the loop
+
+    else: # Handle invalid options
+
+
+    Projeto feito por: Maria Eduarda De Morais
+        print("Opção invalida. Por favor, escolha uma opção de 1 a 4.")
